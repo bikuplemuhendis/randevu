@@ -67,21 +67,67 @@ export default function SettingsPage() {
       </Card>
       <Card className="p-5">
         <p className="k-label">{locale === "tr" ? "Saatler" : "Hours"}</p>
-        <ul className="mt-4 space-y-2 text-sm">
-          {world.business.hours.map((day) => {
-            const labels =
-              locale === "tr"
-                ? ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"]
-                : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-            return (
-              <li key={day.weekday} className="flex justify-between border-t border-line pt-2">
-                <span>{labels[day.weekday]}</span>
-                <span className="text-soft">
-                  {day.open ? `${day.open} – ${day.close}` : locale === "tr" ? "Kapalı" : "Closed"}
-                </span>
-              </li>
-            );
-          })}
+        <p className="mt-2 mb-4 text-sm text-soft">
+          {locale === "tr"
+            ? "Kapalı günler müşteri takviminde soluk durur; slot üretilmez."
+            : "Closed days fade in the customer calendar; no slots are minted."}
+        </p>
+        <ul className="space-y-3 text-sm">
+          {world.business.hours
+            .slice()
+            .sort((a, b) => (a.weekday === 0 ? 7 : a.weekday) - (b.weekday === 0 ? 7 : b.weekday))
+            .map((day) => {
+              const labels =
+                locale === "tr"
+                  ? ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"]
+                  : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+              const patchDay = (next: { open: string | null; close: string | null }) => {
+                updateBusiness({
+                  hours: world.business.hours.map((item) =>
+                    item.weekday === day.weekday ? { ...item, ...next } : item,
+                  ),
+                });
+              };
+              return (
+                <li key={day.weekday} className="flex flex-col gap-2 border-t border-line pt-3 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="min-w-28">{labels[day.weekday]}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      className="k-press min-h-11 rounded-k border border-line px-3 text-xs uppercase tracking-[0.12em]"
+                      onClick={() =>
+                        patchDay(
+                          day.open
+                            ? { open: null, close: null }
+                            : { open: "10:00", close: "18:00" },
+                        )
+                      }
+                    >
+                      {day.open ? (locale === "tr" ? "Kapat" : "Close") : locale === "tr" ? "Aç" : "Open"}
+                    </button>
+                    {day.open ? (
+                      <>
+                        <input
+                          type="time"
+                          className="min-h-11 rounded-k border border-line bg-transparent px-3 text-ink"
+                          value={day.open}
+                          onChange={(event) => patchDay({ open: event.target.value, close: day.close })}
+                        />
+                        <span className="text-faint">–</span>
+                        <input
+                          type="time"
+                          className="min-h-11 rounded-k border border-line bg-transparent px-3 text-ink"
+                          value={day.close ?? "18:00"}
+                          onChange={(event) => patchDay({ open: day.open, close: event.target.value })}
+                        />
+                      </>
+                    ) : (
+                      <span className="text-soft">{locale === "tr" ? "Kapalı" : "Closed"}</span>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
         </ul>
       </Card>
     </div>
