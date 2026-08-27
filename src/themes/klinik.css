@@ -1,0 +1,42 @@
+/* Klinik — dentistry skin. Porcelain, sage, medical calm. Not a spa. */
+:root,
+[data-theme="klinik"] {
+  --k-canvas: #f3eee6;
+  --k-surface: rgba(255, 252, 247, 0.86);
+  --k-muted: #e7e0d4;
+  --k-ink: #1b2430;
+  --k-ink-soft: #5b6570;
+  --k-ink-faint: #8a8378;
+  --k-accent: #2f6f68;
+  --k-accent-fg: #f7f3ea;
+  --k-accent-soft: rgba(47, 111, 104, 0.12);
+  --k-secondary: #c08a6a;
+  --k-line: rgba(27, 36, 48, 0.08);
+  --k-line-strong: rgba(27, 36, 48, 0.16);
+  --k-danger: #9a3b32;
+  --k-ok: #2f6f68;
+  --k-warn: #a9783a;
+  --k-radius-sm: 12px;
+  --k-radius-md: 18px;
+  --k-radius-lg: 28px;
+  --k-shadow: 0 18px 50px rgba(27, 36, 48, 0.07);
+  --k-shadow-lg: 0 40px 90px rgba(27, 36, 48, 0.12);
+  --k-card-shadow: 0 18px 50px rgba(27, 36, 48, 0.06);
+  --k-card-border: 1px solid rgba(27, 36, 48, 0.05);
+  --k-font-display: var(--font-fraunces);
+  --k-font-body: var(--font-outfit);
+  --k-display-tracking: -0.045em;
+  --k-body-tracking: -0.011em;
+  --k-label-tracking: 0.16em;
+  --k-label-transform: uppercase;
+  --k-display-features: "SOFT" 40, "WONK" 1, "opsz" 72;
+  --k-hero-weight: 450;
+  --k-hero-style: italic;
+  --k-duration: 220ms;
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-grain: 0.18;
+  --k-grain-blend: multiply;
+  --k-grain-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  --k-wash: radial-gradient(1200px 480px at 12% -10%, rgba(47, 111, 104, 0.16), transparent 55%),
+    radial-gradient(900px 420px at 90% 0%, rgba(192, 138, 106, 0.14), transparent 50%);
+}
