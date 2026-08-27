@@ -1,0 +1,41 @@
+/* Atelier — barbershop skin. Warm ink, copper, editorial craft. */
+[data-theme="atelier"] {
+  --k-canvas: #120e0b;
+  --k-surface: rgba(28, 22, 17, 0.92);
+  --k-muted: #241c16;
+  --k-ink: #f4ebdf;
+  --k-ink-soft: #cbbba6;
+  --k-ink-faint: #8d7c6a;
+  --k-accent: #c45c26;
+  --k-accent-fg: #1a120d;
+  --k-accent-soft: rgba(196, 92, 38, 0.16);
+  --k-secondary: #d7b58a;
+  --k-line: rgba(244, 235, 223, 0.1);
+  --k-line-strong: rgba(244, 235, 223, 0.22);
+  --k-danger: #e07062;
+  --k-ok: #c4d7a0;
+  --k-warn: #e0b25a;
+  --k-radius-sm: 2px;
+  --k-radius-md: 4px;
+  --k-radius-lg: 6px;
+  --k-shadow: 10px 10px 0 rgba(8, 6, 4, 0.85);
+  --k-shadow-lg: 18px 18px 0 rgba(8, 6, 4, 0.9);
+  --k-card-shadow: 8px 8px 0 rgba(8, 6, 4, 0.7);
+  --k-card-border: 1px solid rgba(244, 235, 223, 0.14);
+  --k-font-display: var(--font-cormorant);
+  --k-font-body: var(--font-figtree);
+  --k-display-tracking: -0.03em;
+  --k-body-tracking: 0.01em;
+  --k-label-tracking: 0.22em;
+  --k-label-transform: uppercase;
+  --k-display-features: "liga" 1, "dlig" 1;
+  --k-hero-weight: 500;
+  --k-hero-style: italic;
+  --k-duration: 160ms;
+  --k-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --k-grain: 0.28;
+  --k-grain-blend: overlay;
+  --k-grain-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  --k-wash: radial-gradient(900px 520px at 80% -20%, rgba(196, 92, 38, 0.22), transparent 50%),
+    linear-gradient(180deg, rgba(244, 235, 223, 0.03), transparent 30%);
+}

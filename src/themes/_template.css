@@ -1,0 +1,54 @@
+/*
+ * Krona theme template — copy this file to add a vertical skin.
+ *
+ * 1. Save as src/themes/<id>.css
+ * 2. Register the id in src/lib/themes.ts (THEMES + ThemeId)
+ * 3. Import the CSS from src/app/globals.css
+ * 4. Add a VerticalWorld in src/lib/mock-data.ts (services, staff, hours, copy)
+ * 5. Optionally load a distinctive display/body font in src/app/layout.tsx
+ *
+ * Themes are not color palettes. Change radius, shadow language, type pairing,
+ * grain, motion duration, and industry copy so the UI feels like another product.
+ *
+ * Suggested next verticals: spa (Lumen), veterinary (Yuva), physiotherapie (Axis).
+ */
+
+[data-theme="example"] {
+  --k-canvas: #f6f3ee;
+  --k-surface: #fff;
+  --k-muted: #ece7df;
+  --k-ink: #171412;
+  --k-ink-soft: #615c56;
+  --k-ink-faint: #8d877f;
+  --k-accent: #4f5d3c;
+  --k-accent-fg: #f6f3ee;
+  --k-accent-soft: rgba(79, 93, 60, 0.12);
+  --k-secondary: #c2a27a;
+  --k-line: rgba(23, 20, 18, 0.08);
+  --k-line-strong: rgba(23, 20, 18, 0.16);
+  --k-danger: #8f3d32;
+  --k-ok: #4f5d3c;
+  --k-warn: #b5812f;
+  --k-radius-sm: 8px;
+  --k-radius-md: 14px;
+  --k-radius-lg: 22px;
+  --k-shadow: 0 16px 40px rgba(23, 20, 18, 0.08);
+  --k-shadow-lg: 0 30px 70px rgba(23, 20, 18, 0.12);
+  --k-card-shadow: 0 16px 40px rgba(23, 20, 18, 0.06);
+  --k-card-border: 1px solid rgba(23, 20, 18, 0.06);
+  --k-font-display: var(--font-fraunces);
+  --k-font-body: var(--font-outfit);
+  --k-display-tracking: -0.04em;
+  --k-body-tracking: -0.01em;
+  --k-label-tracking: 0.18em;
+  --k-label-transform: uppercase;
+  --k-display-features: "liga" 1;
+  --k-hero-weight: 500;
+  --k-hero-style: normal;
+  --k-duration: 200ms;
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-grain: 0.12;
+  --k-grain-blend: multiply;
+  --k-grain-image: none;
+  --k-wash: none;
+}
