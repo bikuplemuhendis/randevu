@@ -10,7 +10,7 @@ import { useKrona } from "@/lib/store";
 import { useEffect, useState } from "react";
 
 export default function NotificationsPage() {
-  const { locale, world, markNotificationsRead, forceError, setForceError, loading } = useKrona();
+  const { locale, world, markNotificationsRead, forceError, setForceError } = useKrona();
   const [localLoad, setLocalLoad] = useState(true);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function NotificationsPage() {
     return () => window.clearTimeout(id);
   }, []);
 
-  if (loading || localLoad) return <ScreenSkeleton />;
+  if (localLoad) return <ScreenSkeleton />;
   if (forceError) {
     return (
       <div className="p-4">

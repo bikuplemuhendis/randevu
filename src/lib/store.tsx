@@ -40,7 +40,6 @@ type KronaStore = {
   world: VerticalWorld;
   draft: BookingDraft;
   toast: Toast;
-  loading: boolean;
   forceError: boolean;
   setThemeId: (id: ThemeId) => void;
   setLocale: (locale: Locale) => void;
@@ -141,7 +140,6 @@ export function KronaProvider({ children }: { children: ReactNode }) {
   const [worlds, setWorlds] = useState<Record<ThemeId, VerticalWorld>>(worldsFromScratch);
   const [draft, setDraftState] = useState<BookingDraft>(EMPTY_DRAFT);
   const [toast, setToast] = useState<Toast>(null);
-  const [loading, setLoading] = useState(true);
   const [forceError, setForceError] = useState(false);
 
   useEffect(() => {
@@ -155,11 +153,6 @@ export function KronaProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = locale === "tr" ? "tr" : "en";
   }, [locale]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 480);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const setThemeId = useCallback((id: ThemeId) => {
     persistTheme(id);
@@ -344,7 +337,6 @@ export function KronaProvider({ children }: { children: ReactNode }) {
       world: worlds[themeId],
       draft,
       toast,
-      loading,
       forceError,
       setThemeId,
       setLocale,
@@ -373,7 +365,6 @@ export function KronaProvider({ children }: { children: ReactNode }) {
       clearToast,
       draft,
       forceError,
-      loading,
       locale,
       markNotificationsRead,
       resetDraft,

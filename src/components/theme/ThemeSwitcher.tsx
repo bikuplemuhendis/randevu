@@ -30,6 +30,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
               "k-press rounded-k-sm px-3 text-[0.72rem] font-semibold tracking-[0.14em] uppercase",
               active ? "bg-surface text-ink shadow-[var(--k-shadow)]" : "text-soft",
             )}
+            data-theme-option={id}
           >
             {tx(locale, THEMES[id].name)}
           </button>

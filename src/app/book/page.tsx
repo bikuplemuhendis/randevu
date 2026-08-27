@@ -2,13 +2,12 @@
 
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { ScreenSkeleton } from "@/components/ui/Skeleton";
 import { formatDate, formatDuration, formatPrice, formatTime, greeting, tx } from "@/lib/format";
 import { useKrona } from "@/lib/store";
 import Link from "next/link";
 
 export default function CustomerHome() {
-  const { locale, world, sessionCustomerId, loading } = useKrona();
+  const { locale, world, sessionCustomerId } = useKrona();
   const me = world.customers.find((item) => item.id === sessionCustomerId);
   const upcoming = world.appointments
     .filter((item) => item.customerId === sessionCustomerId && item.status !== "cancelled" && new Date(item.startIso) >= new Date())
@@ -16,8 +15,6 @@ export default function CustomerHome() {
   const next = upcoming[0];
   const nextService = next ? world.services.find((item) => item.id === next.serviceId) : null;
   const nextStaff = next ? world.staff.find((item) => item.id === next.staffId) : null;
-
-  if (loading) return <ScreenSkeleton />;
 
   return (
     <div className="flex flex-col gap-8 px-4 py-6">

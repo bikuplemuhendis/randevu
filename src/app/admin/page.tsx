@@ -2,15 +2,13 @@
 
 import { Kpi } from "@/components/admin/Kpi";
 import { Card } from "@/components/ui/Card";
-import { ScreenSkeleton } from "@/components/ui/Skeleton";
 import { statusCopy } from "@/lib/copy";
 import { formatTime, tx } from "@/lib/format";
 import { useKrona } from "@/lib/store";
 import Link from "next/link";
 
 export default function AdminOverview() {
-  const { locale, world, loading } = useKrona();
-  if (loading) return <ScreenSkeleton />;
+  const { locale, world } = useKrona();
 
   const today = new Date().toISOString().slice(0, 10);
   const todays = world.appointments.filter((item) => item.startIso.slice(0, 10) === today && item.status !== "cancelled");
