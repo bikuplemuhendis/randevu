@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { cn } from "@/lib/cn";
 import { formatDate, formatDuration, tx } from "@/lib/format";
-import { buildSlots, hoursForDate, upcomingDays } from "@/lib/mock-data";
+import { availableSlots, hoursForDate, upcomingDays } from "@/lib/mock-data";
 import { useKrona } from "@/lib/store";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useMemo } from "react";
+import { Suspense } from "react";
 
 function ScheduleInner() {
   const params = useSearchParams();
@@ -20,29 +20,15 @@ function ScheduleInner() {
   const staff = world.staff.find((item) => item.id === staffId);
   const days = upcomingDays(14);
   const selectedDate = draft.dateIso ?? days[0];
-
-  const slots = useMemo(() => {
-    const date = new Date(`${selectedDate}T00:00:00`);
-    const hours = hoursForDate(world.business.hours, date);
-    if (!hours?.open || !hours.close || !service) return [];
-    const all = buildSlots(hours.open, hours.close, service.durationMin);
-    const taken = world.appointments.filter(
-      (item) =>
-        item.staffId === staffId &&
-        item.status !== "cancelled" &&
-        item.startIso.slice(0, 10) === selectedDate,
-    );
-    return all.filter((slot) => {
-      const [h, m] = slot.split(":").map(Number);
-      const start = h * 60 + m;
-      return !taken.some((item) => {
-        const existing = new Date(item.startIso);
-        const existingStart = existing.getHours() * 60 + existing.getMinutes();
-        const existingEnd = existingStart + item.durationMin;
-        return start < existingEnd && start + service.durationMin > existingStart;
-      });
-    });
-  }, [selectedDate, service, staffId, world.appointments, world.business.hours]);
+  const slots = service
+    ? availableSlots({
+        dateIso: selectedDate,
+        durationMin: service.durationMin,
+        staffId,
+        hours: world.business.hours,
+        appointments: world.appointments,
+      })
+    : [];
 
   if (!service || !staff) {
     return (

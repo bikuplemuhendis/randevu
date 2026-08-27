@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 export function Kpi({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="k-card p-5">

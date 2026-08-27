@@ -12,8 +12,8 @@ import { useMemo, useState } from "react";
 export default function AppointmentsPage() {
   const { locale, world, sessionCustomerId, cancelAppointment } = useKrona();
   const [tab, setTab] = useState<"upcoming" | "past">("upcoming");
+  const [now] = useState(() => Date.now());
   const mine = world.appointments.filter((item) => item.customerId === sessionCustomerId);
-  const now = Date.now();
   const list = useMemo(() => {
     return mine
       .filter((item) => {

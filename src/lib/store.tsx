@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { combineDateAndSlot } from "./format";
@@ -98,49 +99,75 @@ function applyThemeToDocument(themeId: ThemeId) {
   root.style.colorScheme = THEMES[themeId].id === "atelier" ? "dark" : "light";
 }
 
+const THEME_EVENT = "krona-theme";
+const LOCALE_EVENT = "krona-locale";
+
+function subscribeTheme(onChange: () => void) {
+  window.addEventListener(THEME_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(THEME_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function subscribeLocale(onChange: () => void) {
+  window.addEventListener(LOCALE_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(LOCALE_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function persistTheme(id: ThemeId) {
+  window.localStorage.setItem(THEME_STORAGE_KEY, id);
+  applyThemeToDocument(id);
+  const url = new URL(window.location.href);
+  url.searchParams.set("theme", id);
+  window.history.replaceState({}, "", url);
+  window.dispatchEvent(new Event(THEME_EVENT));
+}
+
+function persistLocale(value: Locale) {
+  window.localStorage.setItem(LOCALE_STORAGE_KEY, value);
+  document.documentElement.lang = value === "tr" ? "tr" : "en";
+  window.dispatchEvent(new Event(LOCALE_EVENT));
+}
+
 export function KronaProvider({ children }: { children: ReactNode }) {
-  const [themeId, setThemeState] = useState<ThemeId>(DEFAULT_THEME);
-  const [locale, setLocaleState] = useState<Locale>("tr");
+  const themeId = useSyncExternalStore(subscribeTheme, readStoredTheme, () => DEFAULT_THEME);
+  const locale = useSyncExternalStore(subscribeLocale, readStoredLocale, () => "tr" as Locale);
   const [worlds, setWorlds] = useState<Record<ThemeId, VerticalWorld>>(worldsFromScratch);
   const [draft, setDraftState] = useState<BookingDraft>(EMPTY_DRAFT);
   const [toast, setToast] = useState<Toast>(null);
   const [loading, setLoading] = useState(true);
   const [forceError, setForceError] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const initialTheme = readStoredTheme();
-    const initialLocale = readStoredLocale();
-    setThemeState(initialTheme);
-    setLocaleState(initialLocale);
-    applyThemeToDocument(initialTheme);
-    setHydrated(true);
+    applyThemeToDocument(themeId);
+    const fromQuery = parseThemeParam(new URLSearchParams(window.location.search).get("theme"));
+    if (fromQuery) {
+      window.localStorage.setItem(THEME_STORAGE_KEY, fromQuery);
+    }
+  }, [themeId]);
+
+  useEffect(() => {
+    document.documentElement.lang = locale === "tr" ? "tr" : "en";
+  }, [locale]);
+
+  useEffect(() => {
     const timer = window.setTimeout(() => setLoading(false), 480);
     return () => window.clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
-    if (!hydrated) return;
-    applyThemeToDocument(themeId);
-    window.localStorage.setItem(THEME_STORAGE_KEY, themeId);
-    const url = new URL(window.location.href);
-    url.searchParams.set("theme", themeId);
-    window.history.replaceState({}, "", url);
-  }, [themeId, hydrated]);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-    document.documentElement.lang = locale === "tr" ? "tr" : "en";
-  }, [locale, hydrated]);
-
   const setThemeId = useCallback((id: ThemeId) => {
-    setThemeState(id);
+    persistTheme(id);
     setDraftState(EMPTY_DRAFT);
   }, []);
 
   const setLocale = useCallback((value: Locale) => {
-    setLocaleState(value);
+    persistLocale(value);
   }, []);
 
   const mutateWorld = useCallback(
@@ -361,6 +388,7 @@ export function KronaProvider({ children }: { children: ReactNode }) {
       updateService,
       updateStaff,
       worlds,
+      setLocale,
     ],
   );
 

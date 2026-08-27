@@ -700,3 +700,32 @@ export function upcomingDays(count: number) {
   }
   return days;
 }
+
+export function availableSlots(options: {
+  dateIso: string;
+  durationMin: number;
+  staffId: string | null;
+  hours: DayHours[];
+  appointments: Appointment[];
+}) {
+  const date = new Date(`${options.dateIso}T00:00:00`);
+  const hours = hoursForDate(options.hours, date);
+  if (!hours?.open || !hours.close) return [];
+  const all = buildSlots(hours.open, hours.close, options.durationMin);
+  const taken = options.appointments.filter(
+    (item) =>
+      item.staffId === options.staffId &&
+      item.status !== "cancelled" &&
+      item.startIso.slice(0, 10) === options.dateIso,
+  );
+  return all.filter((slot) => {
+    const [h, m] = slot.split(":").map(Number);
+    const start = h * 60 + m;
+    return !taken.some((item) => {
+      const existing = new Date(item.startIso);
+      const existingStart = existing.getHours() * 60 + existing.getMinutes();
+      const existingEnd = existingStart + item.durationMin;
+      return start < existingEnd && start + options.durationMin > existingStart;
+    });
+  });
+}

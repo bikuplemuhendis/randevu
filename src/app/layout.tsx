@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Figtree, Fraunces, Geist_Mono, Outfit } from "next/font/google";
+import type { ReactNode } from "react";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -45,7 +46,7 @@ export const viewport: Viewport = {
   themeColor: "#f3eee6",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="tr"
@@ -54,6 +55,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full bg-canvas text-ink">
         <div className="k-grain" aria-hidden />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var q=new URLSearchParams(location.search).get("theme")||localStorage.getItem("krona-theme");var t=q==="atelier"||q==="barber"||q==="barbershop"?"atelier":"klinik";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t==="atelier"?"dark":"light";}catch(e){}`,
+          }}
+        />
         <Providers>{children}</Providers>
       </body>
     </html>
